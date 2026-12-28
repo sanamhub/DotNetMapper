@@ -14,6 +14,10 @@ updates:
         patterns: ["xunit.*", "Microsoft.Testing.*"]
       benchmarks:
         patterns: ["BenchmarkDotNet*", "Riok.Mapperly", "Mapster", "AutoMapper", "TinyMapper", "AgileObjects.AgileMapper"]
+      # Everything else, one pull request for minor and patch releases.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       # The generator must compile against the oldest supported SDK 10 compiler. ADR-0002.
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
@@ -24,6 +28,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the LTS SDK. 10.0 feature bands and patches still arrive.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the pinned action SHAs current.
   - package-ecosystem: github-actions
@@ -37,3 +45,6 @@ updates:
       # init and analyze must share a version. Bumped apart, each PR fails the CodeQL job.
       codeql:
         patterns: ["github/codeql-action*"]
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
